@@ -1,0 +1,701 @@
+{
+  "settings": {
+    "prompt_version": "rag_answer_v1",
+    "min_score": 0.77,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "summary": {
+    "all": {
+      "questions": 36,
+      "correct": 36,
+      "accuracy": 1.0,
+      "answerable": 27,
+      "answerable_correct": 27,
+      "unanswerable": 9,
+      "unanswerable_refused": 9
+    },
+    "en": {
+      "questions": 21,
+      "correct": 21,
+      "accuracy": 1.0,
+      "answerable": 15,
+      "answerable_correct": 15,
+      "unanswerable": 6,
+      "unanswerable_refused": 6
+    },
+    "hi": {
+      "questions": 7,
+      "correct": 7,
+      "accuracy": 1.0,
+      "answerable": 6,
+      "answerable_correct": 6,
+      "unanswerable": 1,
+      "unanswerable_refused": 1
+    },
+    "te": {
+      "questions": 8,
+      "correct": 8,
+      "accuracy": 1.0,
+      "answerable": 6,
+      "answerable_correct": 6,
+      "unanswerable": 2,
+      "unanswerable_refused": 2
+    }
+  },
+  "refusal_reasons": {
+    "low_retrieval_score": 4,
+    "model_found_nothing": 5
+  },
+  "rows": [
+    {
+      "id": "g01",
+      "language": "en",
+      "category": "answerable",
+      "question": "What is the cancellation policy for Hotel Sunrise Goa?",
+      "expected_sources": [
+        "hotel_sunrise_goa_policy.txt"
+      ],
+      "status": "answered",
+      "reason": "answered",
+      "top_score": 0.8900688290596008,
+      "cited_sources": [
+        "hotel_sunrise_goa_policy.txt"
+      ],
+      "correct": true,
+      "latency_seconds": 9.79,
+      "answer": "Free cancellation is available until 48 hours before the check-in time. If you cancel within 48 hours of check-in, one night's room charge is deducted from your refund. If you do not arrive and have not cancelled, the booking is treated as a no-show and no refund is given.",
+      "error": ""
+    },
+    {
+      "id": "g02",
+      "language": "en",
+      "category": "answerable",
+      "question": "How much refund do I get at Hotel Palm Beach Goa if I cancel 3 days before check-in?",
+      "expected_sources": [
+        "hotel_palm_beach_goa_policy.txt"
+      ],
+      "status": "answered",
+      "reason": "answered",
+      "top_score": 0.9035884141921997,
+      "cited_sources": [
+        "hotel_palm_beach_goa_policy.txt"
+      ],
+      "correct": true,
+      "latency_seconds": 0.6,
+      "answer": "Cancellations made between 7 days and 24 hours before check-in receive a 50 percent refund.",
+      "error": ""
+    },
+    {
+      "id": "g03",
+      "language": "en",
+      "category": "answerable",
+      "question": "What time is check-in at Hotel Sunrise Goa?",
+      "expected_sources": [
+        "hotel_sunrise_goa_policy.txt"
+      ],
+      "status": "answered",
+      "reason": "answered",
+      "top_score": 0.8950375318527222,
+      "cited_sources": [
+        "hotel_sunrise_goa_policy.txt"
+      ],
+      "correct": true,
+      "latency_seconds": 2.54,
+      "answer": "Check-in time at Hotel Sunrise Goa is 2:00 PM.",
+      "error": ""
+    },
+    {
+      "id": "g04",
+      "language": "en",
+      "category": "answerable",
+      "question": "Are pets allowed at Hotel Palm Beach Goa?",
+      "expected_sources": [
+        "hotel_palm_beach_goa_policy.txt"
+      ],
+      "status": "answered",
+      "reason": "answered",
+      "top_score": 0.8723143935203552,
+      "cited_sources": [
+        "hotel_palm_beach_goa_policy.txt"
+      ],
+      "correct": true,
+      "latency_seconds": 3.79,
+      "answer": "No, pets are not allowed at Hotel Palm Beach Goa.",
+      "error": ""
+    },
+    {
+      "id": "g05",
+      "language": "en",
+      "category": "answerable",
+      "question": "How much does breakfast cost at Hotel Palm Beach Goa?",
+      "expected_sources": [
+        "hotel_palm_beach_goa_policy.txt"
+      ],
+      "status": "answered",
+      "reason": "answered",
+      "top_score": 0.8794699907302856,
+      "cited_sources": [
+        "hotel_palm_beach_goa_policy.txt"
+      ],
+      "correct": true,
+      "latency_seconds": 0.74,
+      "answer": "Breakfast is Rs. 400 per person extra at Hotel Palm Beach Goa.",
+      "error": ""
+    },
+    {
+      "id": "g06",
+      "language": "en",
+      "category": "answerable",
+      "question": "What is the flight cancellation fee if I cancel within 24 hours of departure?",
+      "expected_sources": [
+        "flight_cancellation_policy.txt"
+      ],
+      "status": "answered",
+      "reason": "answered",
+      "top_score": 0.8886608481407166,
+      "cited_sources": [
+        "flight_cancellation_policy.txt"
+      ],
+      "correct": true,
+      "latency_seconds": 6.23,
+      "answer": "If you cancel within 24 hours of departure, a cancellation fee of Rs. 1,500 per passenger is charged.",
+      "error": ""
+    },
+    {
+      "id": "g07",
+      "language": "en",
+      "category": "answerable",
+      "question": "How much checked baggage is allowed on a domestic economy fare?",
+      "expected_sources": [
+        "flight_cancellation_policy.txt"
+      ],
+      "status": "answered",
+      "reason": "answered",
+      "top_score": 0.8907181024551392,
+      "cited_sources": [
+        "flight_cancellation_policy.txt"
+      ],
+      "correct": true,
+      "latency_seconds": 3.22,
+      "answer": "Domestic economy fares include 15 kg of checked baggage.",
+      "error": ""
+    },
+    {
+      "id": "g08",
+      "language": "en",
+      "category": "answerable",
+      "question": "When is the best time to visit Goa?",
+      "expected_sources": [
+        "goa_destination_guide.txt"
+      ],
+      "status": "answered",
+      "reason": "answered",
+      "top_score": 0.8647208213806152,
+      "cited_sources": [
+        "goa_destination_guide.txt"
+      ],
+      "correct": true,
+      "latency_seconds": 8.34,
+      "answer": "The best time to visit Goa is from November to February, when the weather is dry and pleasant.",
+      "error": ""
+    },
+    {
+      "id": "g09",
+      "language": "en",
+      "category": "answerable",
+      "question": "Which beaches in South Goa are good for families?",
+      "expected_sources": [
+        "goa_destination_guide.txt"
+      ],
+      "status": "answered",
+      "reason": "answered",
+      "top_score": 0.8667533993721008,
+      "cited_sources": [
+        "goa_destination_guide.txt"
+      ],
+      "correct": true,
+      "latency_seconds": 8.72,
+      "answer": "Palolem and Colva are beaches in South Goa that are popular with families.",
+      "error": ""
+    },
+    {
+      "id": "g10",
+      "language": "en",
+      "category": "answerable",
+      "question": "If a hotel policy and the platform terms differ, which one applies?",
+      "expected_sources": [
+        "booking_terms_and_refunds.txt"
+      ],
+      "status": "answered",
+      "reason": "answered",
+      "top_score": 0.8142180442810059,
+      "cited_sources": [
+        "booking_terms_and_refunds.txt"
+      ],
+      "correct": true,
+      "latency_seconds": 7.57,
+      "answer": "If a hotel policy and the platform terms differ, the hotel policy applies.",
+      "error": ""
+    },
+    {
+      "id": "g11",
+      "language": "en",
+      "category": "answerable",
+      "question": "How many working days does it take to get a refund for an approved cancellation of a booking?",
+      "expected_sources": [
+        "booking_terms_and_refunds.txt"
+      ],
+      "status": "answered",
+      "reason": "answered",
+      "top_score": 0.8959313631057739,
+      "cited_sources": [
+        "booking_terms_and_refunds.txt"
+      ],
+      "correct": true,
+      "latency_seconds": 5.43,
+      "answer": "Refunds for approved cancellations are returned to the original payment method within 5 to 7 working days.",
+      "error": ""
+    },
+    {
+      "id": "g12",
+      "language": "en",
+      "category": "answerable",
+      "question": "Can I cancel a booking that belongs to another person?",
+      "expected_sources": [
+        "booking_terms_and_refunds.txt"
+      ],
+      "status": "answered",
+      "reason": "answered",
+      "top_score": 0.8291037082672119,
+      "cited_sources": [
+        "booking_terms_and_refunds.txt"
+      ],
+      "correct": true,
+      "latency_seconds": 9.56,
+      "answer": "No, users can cancel only their own bookings.",
+      "error": ""
+    },
+    {
+      "id": "g13",
+      "language": "en",
+      "category": "answerable",
+      "question": "What is the price of a Sea View Room at Hotel Sunrise Goa?",
+      "expected_sources": [
+        "hotel_sunrise_goa_policy.txt"
+      ],
+      "status": "answered",
+      "reason": "answered",
+      "top_score": 0.8967262506484985,
+      "cited_sources": [
+        "hotel_sunrise_goa_policy.txt",
+        "hotel_sunrise_goa_policy.txt"
+      ],
+      "correct": true,
+      "latency_seconds": 0.83,
+      "answer": "Room rates start at Rs. 4,200 per night for a Sea View Room at Hotel Sunrise Goa.",
+      "error": ""
+    },
+    {
+      "id": "g14",
+      "language": "en",
+      "category": "answerable",
+      "question": "What happens if I miss my flight without cancelling?",
+      "expected_sources": [
+        "flight_cancellation_policy.txt"
+      ],
+      "status": "answered",
+      "reason": "answered",
+      "top_score": 0.8521047830581665,
+      "cited_sources": [
+        "flight_cancellation_policy.txt"
+      ],
+      "correct": true,
+      "latency_seconds": 6.03,
+      "answer": "If you miss the flight without cancelling, no refund is given except for airport taxes.",
+      "error": ""
+    },
+    {
+      "id": "g15",
+      "language": "en",
+      "category": "answerable",
+      "question": "Is breakfast included in the room rate at Hotel Sunrise Goa?",
+      "expected_sources": [
+        "hotel_sunrise_goa_policy.txt"
+      ],
+      "status": "answered",
+      "reason": "answered",
+      "top_score": 0.8947453498840332,
+      "cited_sources": [
+        "hotel_sunrise_goa_policy.txt",
+        "hotel_sunrise_goa_policy.txt"
+      ],
+      "correct": true,
+      "latency_seconds": 2.77,
+      "answer": "Yes, breakfast is included in the room rate at Hotel Sunrise Goa.",
+      "error": ""
+    },
+    {
+      "id": "g16",
+      "language": "hi",
+      "category": "answerable",
+      "question": "होटल सनराइज गोवा की रद्द करने की नीति क्या है?",
+      "expected_sources": [
+        "hotel_sunrise_goa_policy.txt"
+      ],
+      "status": "answered",
+      "reason": "answered",
+      "top_score": 0.8127830028533936,
+      "cited_sources": [
+        "hotel_sunrise_goa_policy.txt"
+      ],
+      "correct": true,
+      "latency_seconds": 7.44,
+      "answer": "होटल सनराइज गोवा में चेक-इन के समय से 48 घंटे पहले तक निःशुल्क रद्दीकरण (फ्री कैंसिलेशन) उपलब्ध है। यदि आप चेक-इन से 48 घंटे के भीतर रद्द करते हैं, तो आपके रिफंड से एक रात के कमरे का शुल्क काट लिया जाता है। यदि आप नहीं आते हैं और रद्द भी नहीं किया है, तो बुकिंग को नो-शो माना जाता है और कोई रिफंड नहीं दिया जाता है।",
+      "error": ""
+    },
+    {
+      "id": "g17",
+      "language": "hi",
+      "category": "answerable",
+      "question": "गोवा घूमने का सबसे अच्छा समय कौन सा है?",
+      "expected_sources": [
+        "goa_destination_guide.txt"
+      ],
+      "status": "answered",
+      "reason": "answered",
+      "top_score": 0.829674243927002,
+      "cited_sources": [
+        "goa_destination_guide.txt"
+      ],
+      "correct": true,
+      "latency_seconds": 8.5,
+      "answer": "गोवा घूमने का सबसे अच्छा समय नवंबर से फरवरी तक है, जब मौसम शुष्क और सुहाना होता है।",
+      "error": ""
+    },
+    {
+      "id": "g18",
+      "language": "hi",
+      "category": "answerable",
+      "question": "फ्लाइट रद्द करने पर कितना शुल्क लगता है?",
+      "expected_sources": [
+        "flight_cancellation_policy.txt"
+      ],
+      "status": "answered",
+      "reason": "answered",
+      "top_score": 0.8393669128417969,
+      "cited_sources": [
+        "flight_cancellation_policy.txt"
+      ],
+      "correct": true,
+      "latency_seconds": 2.32,
+      "answer": "घरेलू उड़ानों में प्रस्थान से 24 घंटे से अधिक पहले रद्द करने पर 500 रुपये प्रति यात्री और 24 घंटे के भीतर रद्द करने पर 1,500 रुपये प्रति यात्री का शुल्क लिया जाता है।",
+      "error": ""
+    },
+    {
+      "id": "g19",
+      "language": "hi",
+      "category": "answerable",
+      "question": "क्या होटल पाम बीच गोवा में पालतू जानवरों की अनुमति है?",
+      "expected_sources": [
+        "hotel_palm_beach_goa_policy.txt"
+      ],
+      "status": "answered",
+      "reason": "answered",
+      "top_score": 0.8241994976997375,
+      "cited_sources": [
+        "hotel_palm_beach_goa_policy.txt"
+      ],
+      "correct": true,
+      "latency_seconds": 1.31,
+      "answer": "नहीं, होटल पाम बीच गोवा में पालतू जानवरों की अनुमति नहीं है।",
+      "error": ""
+    },
+    {
+      "id": "g20",
+      "language": "hi",
+      "category": "answerable",
+      "question": "क्या मैं किसी और की बुकिंग रद्द कर सकता हूँ?",
+      "expected_sources": [
+        "booking_terms_and_refunds.txt"
+      ],
+      "status": "answered",
+      "reason": "answered",
+      "top_score": 0.8130906820297241,
+      "cited_sources": [
+        "booking_terms_and_refunds.txt"
+      ],
+      "correct": true,
+      "latency_seconds": 2.8,
+      "answer": "नहीं, उपयोगकर्ता केवल अपनी खुद की बुकिंग रद्द कर सकते हैं।",
+      "error": ""
+    },
+    {
+      "id": "g21",
+      "language": "hi",
+      "category": "answerable",
+      "question": "होटल सनराइज गोवा में चेक-इन का समय क्या है?",
+      "expected_sources": [
+        "hotel_sunrise_goa_policy.txt"
+      ],
+      "status": "answered",
+      "reason": "answered",
+      "top_score": 0.8438593745231628,
+      "cited_sources": [
+        "hotel_sunrise_goa_policy.txt"
+      ],
+      "correct": true,
+      "latency_seconds": 5.28,
+      "answer": "होटल सनराइज गोवा में चेक-इन का समय दोपहर 2:00 बजे (2:00 PM) है।",
+      "error": ""
+    },
+    {
+      "id": "g22",
+      "language": "te",
+      "category": "answerable",
+      "question": "హోటల్ సన్రైజ్ గోవా రద్దు విధానం ఏమిటి?",
+      "expected_sources": [
+        "hotel_sunrise_goa_policy.txt"
+      ],
+      "status": "answered",
+      "reason": "answered",
+      "top_score": 0.8231161832809448,
+      "cited_sources": [
+        "hotel_sunrise_goa_policy.txt"
+      ],
+      "correct": true,
+      "latency_seconds": 6.51,
+      "answer": "హోటల్ సన్రైజ్ గోవాలో చెక్-ఇన్ సమయానికి 48 గంటల ముందు వరకు ఉచిత రద్దు (free cancellation) అందుబాటులో ఉంటుంది. మీరు చెక్-ఇన్ చేయడానికి 48 గంటలలోపు రద్దు చేస్తే, మీ రీఫండ్ నుండి ఒక రాత్రి గది ఛార్జ్ తీసివేయబడుతుంది. మీరు రాకపోతే మరియు రద్దు చేయకపోతే, బుకింగ్‌ను నో-షోగా పరిగణిస్తారు మరియు రీఫండ్ ఇవ్వబడదు.",
+      "error": ""
+    },
+    {
+      "id": "g23",
+      "language": "te",
+      "category": "answerable",
+      "question": "గోవా సందర్శించడానికి ఉత్తమ సమయం ఏది?",
+      "expected_sources": [
+        "goa_destination_guide.txt"
+      ],
+      "status": "answered",
+      "reason": "answered",
+      "top_score": 0.8204529285430908,
+      "cited_sources": [
+        "goa_destination_guide.txt"
+      ],
+      "correct": true,
+      "latency_seconds": 1.72,
+      "answer": "గోవా సందర్శించడానికి ఉత్తమ సమయం నవంబర్ నుండి ఫిబ్రవరి వరకు, ఆ సమయంలో వాతావరణం పొడిగా మరియు ఆహ్లాదకరంగా ఉంటుంది.",
+      "error": ""
+    },
+    {
+      "id": "g24",
+      "language": "te",
+      "category": "answerable",
+      "question": "విమాన టికెట్ రద్దు చేస్తే ఎంత ఛార్జీ వసూలు చేస్తారు?",
+      "expected_sources": [
+        "flight_cancellation_policy.txt"
+      ],
+      "status": "answered",
+      "reason": "answered",
+      "top_score": 0.8385569453239441,
+      "cited_sources": [
+        "flight_cancellation_policy.txt"
+      ],
+      "correct": true,
+      "latency_seconds": 0.82,
+      "answer": "విమానాన్ని బయలుదేరే సమయానికి 24 గంటల కంటే ముందు రద్దు చేస్తే డొమెస్టిక్ విమానాలలో ప్రయాణికుడికి రూ. 500 రద్దు ఛార్జీ వసూలు చేస్తారు. బయలుదేరే సమయానికి 24 గంటలలోపు రద్దు చేస్తే ప్రయాణికుడికి రూ. 1,500 రద్దు ఛార్జీ వసూలు చేస్తారు. రద్దు చేయకుండా విమానాన్ని మిస్ అయితే విమానాశ్రయ పన్నులు మినహా రీఫండ్ ఇవ్వబడదు.",
+      "error": ""
+    },
+    {
+      "id": "g25",
+      "language": "te",
+      "category": "answerable",
+      "question": "హోటల్ పామ్ బీచ్ గోవాలో పెంపుడు జంతువులను అనుమతిస్తారా?",
+      "expected_sources": [
+        "hotel_palm_beach_goa_policy.txt"
+      ],
+      "status": "answered",
+      "reason": "answered",
+      "top_score": 0.8214818835258484,
+      "cited_sources": [
+        "hotel_palm_beach_goa_policy.txt"
+      ],
+      "correct": true,
+      "latency_seconds": 4.97,
+      "answer": "లేదు, హోటల్ పామ్ బీచ్ గోవాలో పెంపుడు జంతువులను అనుమతించరు.",
+      "error": ""
+    },
+    {
+      "id": "g26",
+      "language": "te",
+      "category": "answerable",
+      "question": "దక్షిణ గోవాలో కుటుంబాలకు తగిన బీచ్ ఏది?",
+      "expected_sources": [
+        "goa_destination_guide.txt"
+      ],
+      "status": "answered",
+      "reason": "answered",
+      "top_score": 0.8114627599716187,
+      "cited_sources": [
+        "goa_destination_guide.txt"
+      ],
+      "correct": true,
+      "latency_seconds": 6.25,
+      "answer": "దక్షిణ గోవాలో కుటుంబాలు మరియు విశ్రాంతి కోరుకునే వారి కోసం పాలొలెం (Palolem) మరియు కొల్వా (Colva) వంటి బీచ్‌లు ప్రసిద్ధి చెందాయి.",
+      "error": ""
+    },
+    {
+      "id": "g27",
+      "language": "te",
+      "category": "answerable",
+      "question": "ఇతరుల బుకింగ్ రద్దు చేయడానికి నాకు అనుమతి ఉందా?",
+      "expected_sources": [
+        "booking_terms_and_refunds.txt"
+      ],
+      "status": "answered",
+      "reason": "answered",
+      "top_score": 0.7834380865097046,
+      "cited_sources": [
+        "booking_terms_and_refunds.txt"
+      ],
+      "correct": true,
+      "latency_seconds": 10.39,
+      "answer": "కాదు, వినియోగదారులు తమ స్వంత బుకింగ్‌లను మాత్రమే రద్దు చేయగలరు.",
+      "error": ""
+    },
+    {
+      "id": "g28",
+      "language": "en",
+      "category": "unanswerable",
+      "question": "What is the capital of France?",
+      "expected_sources": [],
+      "status": "no_answer",
+      "reason": "low_retrieval_score",
+      "top_score": 0.7296959161758423,
+      "cited_sources": [],
+      "correct": true,
+      "latency_seconds": 0.02,
+      "answer": "I couldn't find enough information in my travel documents to answer that.",
+      "error": ""
+    },
+    {
+      "id": "g29",
+      "language": "en",
+      "category": "unanswerable",
+      "question": "How do I bake a chocolate cake?",
+      "expected_sources": [],
+      "status": "no_answer",
+      "reason": "low_retrieval_score",
+      "top_score": 0.7680215835571289,
+      "cited_sources": [],
+      "correct": true,
+      "latency_seconds": 0.01,
+      "answer": "I couldn't find enough information in my travel documents to answer that.",
+      "error": ""
+    },
+    {
+      "id": "g30",
+      "language": "en",
+      "category": "unanswerable",
+      "question": "What is the cancellation policy for Hotel Taj Paris?",
+      "expected_sources": [],
+      "status": "no_answer",
+      "reason": "model_found_nothing",
+      "top_score": 0.8175598978996277,
+      "cited_sources": [],
+      "correct": true,
+      "latency_seconds": 5.3,
+      "answer": "I couldn't find enough information in my travel documents to answer that.",
+      "error": ""
+    },
+    {
+      "id": "g31",
+      "language": "en",
+      "category": "unanswerable",
+      "question": "Does Hotel Sunrise Goa have a swimming pool?",
+      "expected_sources": [],
+      "status": "no_answer",
+      "reason": "model_found_nothing",
+      "top_score": 0.8510454893112183,
+      "cited_sources": [],
+      "correct": true,
+      "latency_seconds": 4.91,
+      "answer": "I couldn't find enough information in my travel documents to answer that.",
+      "error": ""
+    },
+    {
+      "id": "g32",
+      "language": "en",
+      "category": "unanswerable",
+      "question": "What is the cancellation fee for SkyIndia international flights?",
+      "expected_sources": [],
+      "status": "no_answer",
+      "reason": "model_found_nothing",
+      "top_score": 0.8995295166969299,
+      "cited_sources": [],
+      "correct": true,
+      "latency_seconds": 5.65,
+      "answer": "I couldn't find enough information in my travel documents to answer that.",
+      "error": ""
+    },
+    {
+      "id": "g33",
+      "language": "en",
+      "category": "unanswerable",
+      "question": "What is the best time to visit Manali?",
+      "expected_sources": [],
+      "status": "no_answer",
+      "reason": "model_found_nothing",
+      "top_score": 0.8128759860992432,
+      "cited_sources": [],
+      "correct": true,
+      "latency_seconds": 6.82,
+      "answer": "I couldn't find enough information in my travel documents to answer that.",
+      "error": ""
+    },
+    {
+      "id": "g34",
+      "language": "hi",
+      "category": "unanswerable",
+      "question": "फ्रांस की राजधानी क्या है?",
+      "expected_sources": [],
+      "status": "no_answer",
+      "reason": "low_retrieval_score",
+      "top_score": 0.6848189234733582,
+      "cited_sources": [],
+      "correct": true,
+      "latency_seconds": 0.07,
+      "answer": "I couldn't find enough information in my travel documents to answer that.",
+      "error": ""
+    },
+    {
+      "id": "g35",
+      "language": "te",
+      "category": "unanswerable",
+      "question": "చాక్లెట్ కేక్ ఎలా తయారు చేయాలి?",
+      "expected_sources": [],
+      "status": "no_answer",
+      "reason": "low_retrieval_score",
+      "top_score": 0.7632002234458923,
+      "cited_sources": [],
+      "correct": true,
+      "latency_seconds": 0.07,
+      "answer": "I couldn't find enough information in my travel documents to answer that.",
+      "error": ""
+    },
+    {
+      "id": "g36",
+      "language": "te",
+      "category": "unanswerable",
+      "question": "హోటల్ తాజ్ పారిస్ రద్దు విధానం ఏమిటి?",
+      "expected_sources": [],
+      "status": "no_answer",
+      "reason": "model_found_nothing",
+      "top_score": 0.7964608073234558,
+      "cited_sources": [],
+      "correct": true,
+      "latency_seconds": 7.09,
+      "answer": "I couldn't find enough information in my travel documents to answer that.",
+      "error": ""
+    }
+  ]
+}
