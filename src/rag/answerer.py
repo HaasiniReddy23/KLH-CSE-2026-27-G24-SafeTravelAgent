@@ -110,7 +110,8 @@ def answer_question(
     for chunk_id in output.sources:
         if chunk_id in retrieved and chunk_id not in seen:
             seen.add(chunk_id)
-            citations.append(Citation(chunk_id=chunk_id, source=retrieved[chunk_id].source))
+            citations.append(Citation(chunk_id=chunk_id,
+                             source=retrieved[chunk_id].source))
     if not citations:  # an answer with no real source is treated as ungrounded
         return _no_answer("no_valid_citations", top_score)
 
