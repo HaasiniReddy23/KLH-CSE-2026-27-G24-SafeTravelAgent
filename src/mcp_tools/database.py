@@ -28,6 +28,18 @@ CREATE TABLE IF NOT EXISTS bookings (
 );
 CREATE INDEX IF NOT EXISTS idx_bookings_user ON bookings(user_id);
 CREATE INDEX IF NOT EXISTS idx_bookings_hotel ON bookings(hotel_id, status);
+CREATE TABLE IF NOT EXISTS pending_actions (
+    id TEXT PRIMARY KEY,
+    user_id TEXT NOT NULL,
+    action TEXT NOT NULL CHECK (action IN ('create_booking', 'cancel_booking')),
+    params_json TEXT NOT NULL,
+    summary TEXT NOT NULL,
+    status TEXT NOT NULL CHECK (status IN ('pending', 'used')),
+    created_at TEXT NOT NULL,
+    expires_at TEXT NOT NULL,
+    result_json TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_pending_user ON pending_actions(user_id, status);
 """
 
 # (id, name, city, price per night in rupees, rating, number of rooms)
@@ -46,7 +58,10 @@ HOTELS = [
 def connect(path: Path | str) -> sqlite3.Connection:
     if str(path) != ":memory:":
         Path(path).parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(str(path))
+    # isolation_level=None means "autocommit": we start and end transactions ourselves
+    # where it matters (confirming an action). timeout = how long to wait if another
+    # connection is writing at the same moment.
+    conn = sqlite3.connect(str(path), isolation_level=None, timeout=10)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
     return conn
