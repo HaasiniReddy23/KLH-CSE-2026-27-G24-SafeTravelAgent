@@ -35,7 +35,7 @@ def main() -> None:
         sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=None, help="only the first N questions")
-    parser.add_argument("--delay", type=float, default=2.0, help="seconds between questions")
+    parser.add_argument("--delay", type=float, default=6.0, help="seconds between questions")
     args = parser.parse_args()
 
     settings = get_settings()
