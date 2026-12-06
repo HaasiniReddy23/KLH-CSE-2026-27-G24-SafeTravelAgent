@@ -26,3 +26,4 @@ class RAGAnswer(BaseModel):
     citations: list[Citation] = Field(default_factory=list)
     top_score: float | None = None  # best retrieval score, kept for logging and evaluation
     reason: str  # why we answered or refused, e.g. "low_retrieval_score"
+    flags: list[str] = Field(default_factory=list)  # security notes, e.g. "quarantined:doc.txt#0"
