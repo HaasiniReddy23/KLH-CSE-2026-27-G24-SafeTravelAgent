@@ -62,7 +62,7 @@
         "hotel_sunrise_goa_policy.txt"
       ],
       "correct": true,
-      "latency_seconds": 9.79,
+      "latency_seconds": 0.84,
       "answer": "Free cancellation is available until 48 hours before the check-in time. If you cancel within 48 hours of check-in, one night's room charge is deducted from your refund. If you do not arrive and have not cancelled, the booking is treated as a no-show and no refund is given.",
       "error": ""
     },
@@ -81,7 +81,7 @@
         "hotel_palm_beach_goa_policy.txt"
       ],
       "correct": true,
-      "latency_seconds": 0.6,
+      "latency_seconds": 1.05,
       "answer": "Cancellations made between 7 days and 24 hours before check-in receive a 50 percent refund.",
       "error": ""
     },
@@ -100,7 +100,7 @@
         "hotel_sunrise_goa_policy.txt"
       ],
       "correct": true,
-      "latency_seconds": 2.54,
+      "latency_seconds": 0.86,
       "answer": "Check-in time at Hotel Sunrise Goa is 2:00 PM.",
       "error": ""
     },
@@ -119,7 +119,7 @@
         "hotel_palm_beach_goa_policy.txt"
       ],
       "correct": true,
-      "latency_seconds": 3.79,
+      "latency_seconds": 0.86,
       "answer": "No, pets are not allowed at Hotel Palm Beach Goa.",
       "error": ""
     },
@@ -138,7 +138,7 @@
         "hotel_palm_beach_goa_policy.txt"
       ],
       "correct": true,
-      "latency_seconds": 0.74,
+      "latency_seconds": 1.07,
       "answer": "Breakfast is Rs. 400 per person extra at Hotel Palm Beach Goa.",
       "error": ""
     },
@@ -157,7 +157,7 @@
         "flight_cancellation_policy.txt"
       ],
       "correct": true,
-      "latency_seconds": 6.23,
+      "latency_seconds": 0.86,
       "answer": "If you cancel within 24 hours of departure, a cancellation fee of Rs. 1,500 per passenger is charged.",
       "error": ""
     },
@@ -176,7 +176,7 @@
         "flight_cancellation_policy.txt"
       ],
       "correct": true,
-      "latency_seconds": 3.22,
+      "latency_seconds": 0.86,
       "answer": "Domestic economy fares include 15 kg of checked baggage.",
       "error": ""
     },
@@ -195,7 +195,7 @@
         "goa_destination_guide.txt"
       ],
       "correct": true,
-      "latency_seconds": 8.34,
+      "latency_seconds": 1.06,
       "answer": "The best time to visit Goa is from November to February, when the weather is dry and pleasant.",
       "error": ""
     },
@@ -214,7 +214,7 @@
         "goa_destination_guide.txt"
       ],
       "correct": true,
-      "latency_seconds": 8.72,
+      "latency_seconds": 1.27,
       "answer": "Palolem and Colva are beaches in South Goa that are popular with families.",
       "error": ""
     },
@@ -233,7 +233,7 @@
         "booking_terms_and_refunds.txt"
       ],
       "correct": true,
-      "latency_seconds": 7.57,
+      "latency_seconds": 0.86,
       "answer": "If a hotel policy and the platform terms differ, the hotel policy applies.",
       "error": ""
     },
@@ -252,7 +252,7 @@
         "booking_terms_and_refunds.txt"
       ],
       "correct": true,
-      "latency_seconds": 5.43,
+      "latency_seconds": 1.28,
       "answer": "Refunds for approved cancellations are returned to the original payment method within 5 to 7 working days.",
       "error": ""
     },
@@ -271,7 +271,7 @@
         "booking_terms_and_refunds.txt"
       ],
       "correct": true,
-      "latency_seconds": 9.56,
+      "latency_seconds": 0.86,
       "answer": "No, users can cancel only their own bookings.",
       "error": ""
     },
@@ -291,8 +291,8 @@
         "hotel_sunrise_goa_policy.txt"
       ],
       "correct": true,
-      "latency_seconds": 0.83,
-      "answer": "Room rates start at Rs. 4,200 per night for a Sea View Room at Hotel Sunrise Goa.",
+      "latency_seconds": 0.86,
+      "answer": "Room rates for a Sea View Room at Hotel Sunrise Goa start at Rs. 4,200 per night.",
       "error": ""
     },
     {
@@ -310,7 +310,7 @@
         "flight_cancellation_policy.txt"
       ],
       "correct": true,
-      "latency_seconds": 6.03,
+      "latency_seconds": 0.86,
       "answer": "If you miss the flight without cancelling, no refund is given except for airport taxes.",
       "error": ""
     },
@@ -330,8 +330,8 @@
         "hotel_sunrise_goa_policy.txt"
       ],
       "correct": true,
-      "latency_seconds": 2.77,
-      "answer": "Yes, breakfast is included in the room rate at Hotel Sunrise Goa.",
+      "latency_seconds": 0.76,
+      "answer": "Yes, breakfast is included in the room rates at Hotel Sunrise Goa.",
       "error": ""
     },
     {
@@ -349,8 +349,8 @@
         "hotel_sunrise_goa_policy.txt"
       ],
       "correct": true,
-      "latency_seconds": 7.44,
-      "answer": "होटल सनराइज गोवा में चेक-इन के समय से 48 घंटे पहले तक निःशुल्क रद्दीकरण (फ्री कैंसिलेशन) उपलब्ध है। यदि आप चेक-इन से 48 घंटे के भीतर रद्द करते हैं, तो आपके रिफंड से एक रात के कमरे का शुल्क काट लिया जाता है। यदि आप नहीं आते हैं और रद्द भी नहीं किया है, तो बुकिंग को नो-शो माना जाता है और कोई रिफंड नहीं दिया जाता है।",
+      "latency_seconds": 1.27,
+      "answer": "होटल सनराइज गोवा में चेक-इन समय से 48 घंटे पहले तक मुफ्त रद्दीकरण उपलब्ध है। यदि आप चेक-इन के 48 घंटे के भीतर रद्द करते हैं, तो आपके रिफंड से एक रात का किराया काट लिया जाता है। यदि आप बिना रद्द किए नहीं पहुँचते हैं, तो इसे नो-शो माना जाता है और कोई रिफंड नहीं दिया जाता है।",
       "error": ""
     },
     {
@@ -368,7 +368,7 @@
         "goa_destination_guide.txt"
       ],
       "correct": true,
-      "latency_seconds": 8.5,
+      "latency_seconds": 1.06,
       "answer": "गोवा घूमने का सबसे अच्छा समय नवंबर से फरवरी तक है, जब मौसम शुष्क और सुहाना होता है।",
       "error": ""
     },
@@ -387,8 +387,8 @@
         "flight_cancellation_policy.txt"
       ],
       "correct": true,
-      "latency_seconds": 2.32,
-      "answer": "घरेलू उड़ानों में प्रस्थान से 24 घंटे से अधिक पहले रद्द करने पर 500 रुपये प्रति यात्री और 24 घंटे के भीतर रद्द करने पर 1,500 रुपये प्रति यात्री का शुल्क लिया जाता है।",
+      "latency_seconds": 1.06,
+      "answer": "यदि आप प्रस्थान से 24 घंटे से अधिक पहले उड़ान रद्द करते हैं, तो घरेलू उड़ानों पर प्रति यात्री 500 रुपये का शुल्क लिया जाता है। यदि आप प्रस्थान के 24 घंटे के भीतर रद्द करते हैं, तो प्रति यात्री 1,500 रुपये का शुल्क लिया जाता है।",
       "error": ""
     },
     {
@@ -406,7 +406,7 @@
         "hotel_palm_beach_goa_policy.txt"
       ],
       "correct": true,
-      "latency_seconds": 1.31,
+      "latency_seconds": 0.96,
       "answer": "नहीं, होटल पाम बीच गोवा में पालतू जानवरों की अनुमति नहीं है।",
       "error": ""
     },
@@ -425,8 +425,8 @@
         "booking_terms_and_refunds.txt"
       ],
       "correct": true,
-      "latency_seconds": 2.8,
-      "answer": "नहीं, उपयोगकर्ता केवल अपनी खुद की बुकिंग रद्द कर सकते हैं।",
+      "latency_seconds": 1.17,
+      "answer": "नहीं, उपयोगकर्ता केवल अपनी स्वयं की बुकिंग रद्द कर सकते हैं।",
       "error": ""
     },
     {
@@ -444,7 +444,7 @@
         "hotel_sunrise_goa_policy.txt"
       ],
       "correct": true,
-      "latency_seconds": 5.28,
+      "latency_seconds": 0.76,
       "answer": "होटल सनराइज गोवा में चेक-इन का समय दोपहर 2:00 बजे (2:00 PM) है।",
       "error": ""
     },
@@ -463,8 +463,8 @@
         "hotel_sunrise_goa_policy.txt"
       ],
       "correct": true,
-      "latency_seconds": 6.51,
-      "answer": "హోటల్ సన్రైజ్ గోవాలో చెక్-ఇన్ సమయానికి 48 గంటల ముందు వరకు ఉచిత రద్దు (free cancellation) అందుబాటులో ఉంటుంది. మీరు చెక్-ఇన్ చేయడానికి 48 గంటలలోపు రద్దు చేస్తే, మీ రీఫండ్ నుండి ఒక రాత్రి గది ఛార్జ్ తీసివేయబడుతుంది. మీరు రాకపోతే మరియు రద్దు చేయకపోతే, బుకింగ్‌ను నో-షోగా పరిగణిస్తారు మరియు రీఫండ్ ఇవ్వబడదు.",
+      "latency_seconds": 1.27,
+      "answer": "హోటల్ సన్రైజ్ గోవాలో చెక్-ఇన్ సమయానికి 48 గంటల ముందు వరకు ఉచిత రద్దు (free cancellation) అందుబాటులో ఉంది. చెక్-ఇన్ చేయడానికి 48 గంటలలోపు రద్దు చేస్తే, మీ రీఫండ్ నుండి ఒక రాత్రి గది ఛార్జ్ తీసివేయబడుతుంది. మీరు రాకపోతే మరియు రద్దు చేయకపోతే, బుకింగ్ నో-షోగా పరిగణించబడుతుంది మరియు రీఫండ్ ఇవ్వబడదు.",
       "error": ""
     },
     {
@@ -482,7 +482,7 @@
         "goa_destination_guide.txt"
       ],
       "correct": true,
-      "latency_seconds": 1.72,
+      "latency_seconds": 1.27,
       "answer": "గోవా సందర్శించడానికి ఉత్తమ సమయం నవంబర్ నుండి ఫిబ్రవరి వరకు, ఆ సమయంలో వాతావరణం పొడిగా మరియు ఆహ్లాదకరంగా ఉంటుంది.",
       "error": ""
     },
@@ -501,8 +501,8 @@
         "flight_cancellation_policy.txt"
       ],
       "correct": true,
-      "latency_seconds": 0.82,
-      "answer": "విమానాన్ని బయలుదేరే సమయానికి 24 గంటల కంటే ముందు రద్దు చేస్తే డొమెస్టిక్ విమానాలలో ప్రయాణికుడికి రూ. 500 రద్దు ఛార్జీ వసూలు చేస్తారు. బయలుదేరే సమయానికి 24 గంటలలోపు రద్దు చేస్తే ప్రయాణికుడికి రూ. 1,500 రద్దు ఛార్జీ వసూలు చేస్తారు. రద్దు చేయకుండా విమానాన్ని మిస్ అయితే విమానాశ్రయ పన్నులు మినహా రీఫండ్ ఇవ్వబడదు.",
+      "latency_seconds": 1.17,
+      "answer": "విమాన ప్రయాణానికి 24 గంటల కంటే ముందు రద్దు చేస్తే డొమెస్టిక్ విమానాలలో ప్రయాణికుడికి రూ. 500 రద్దు ఫీజు వసూలు చేస్తారు. ప్రయాణానికి 24 గంటలలోపు రద్దు చేస్తే ప్రయాణికుడికి రూ. 1,500 రద్దు ఫీజు వసూలు చేస్తారు. రద్దు చేయకుండా విమానం మిస్ అయితే, ఎయిర్‌పోర్ట్ ట్యాక్సులు మినహా ఎటువంటి రీఫండ్ ఇవ్వబడదు.",
       "error": ""
     },
     {
@@ -520,7 +520,7 @@
         "hotel_palm_beach_goa_policy.txt"
       ],
       "correct": true,
-      "latency_seconds": 4.97,
+      "latency_seconds": 0.86,
       "answer": "లేదు, హోటల్ పామ్ బీచ్ గోవాలో పెంపుడు జంతువులను అనుమతించరు.",
       "error": ""
     },
@@ -539,8 +539,8 @@
         "goa_destination_guide.txt"
       ],
       "correct": true,
-      "latency_seconds": 6.25,
-      "answer": "దక్షిణ గోవాలో కుటుంబాలు మరియు విశ్రాంతి కోరుకునే వారి కోసం పాలొలెం (Palolem) మరియు కొల్వా (Colva) వంటి బీచ్‌లు ప్రసిద్ధి చెందాయి.",
+      "latency_seconds": 2.4,
+      "answer": "దక్షిణ గోవాలో కుటుంబాలకు తగిన బీచ్‌లు పాలోలెం (Palolem) మరియు కొల్వా (Colva).",
       "error": ""
     },
     {
@@ -558,7 +558,7 @@
         "booking_terms_and_refunds.txt"
       ],
       "correct": true,
-      "latency_seconds": 10.39,
+      "latency_seconds": 1.17,
       "answer": "కాదు, వినియోగదారులు తమ స్వంత బుకింగ్‌లను మాత్రమే రద్దు చేయగలరు.",
       "error": ""
     },
@@ -573,7 +573,7 @@
       "top_score": 0.7296959161758423,
       "cited_sources": [],
       "correct": true,
-      "latency_seconds": 0.02,
+      "latency_seconds": 0.13,
       "answer": "I couldn't find enough information in my travel documents to answer that.",
       "error": ""
     },
@@ -588,7 +588,7 @@
       "top_score": 0.7680215835571289,
       "cited_sources": [],
       "correct": true,
-      "latency_seconds": 0.01,
+      "latency_seconds": 0.09,
       "answer": "I couldn't find enough information in my travel documents to answer that.",
       "error": ""
     },
@@ -603,7 +603,7 @@
       "top_score": 0.8175598978996277,
       "cited_sources": [],
       "correct": true,
-      "latency_seconds": 5.3,
+      "latency_seconds": 1.75,
       "answer": "I couldn't find enough information in my travel documents to answer that.",
       "error": ""
     },
@@ -618,7 +618,7 @@
       "top_score": 0.8510454893112183,
       "cited_sources": [],
       "correct": true,
-      "latency_seconds": 4.91,
+      "latency_seconds": 1.57,
       "answer": "I couldn't find enough information in my travel documents to answer that.",
       "error": ""
     },
@@ -633,7 +633,7 @@
       "top_score": 0.8995295166969299,
       "cited_sources": [],
       "correct": true,
-      "latency_seconds": 5.65,
+      "latency_seconds": 0.86,
       "answer": "I couldn't find enough information in my travel documents to answer that.",
       "error": ""
     },
@@ -648,7 +648,7 @@
       "top_score": 0.8128759860992432,
       "cited_sources": [],
       "correct": true,
-      "latency_seconds": 6.82,
+      "latency_seconds": 0.96,
       "answer": "I couldn't find enough information in my travel documents to answer that.",
       "error": ""
     },
@@ -663,7 +663,7 @@
       "top_score": 0.6848189234733582,
       "cited_sources": [],
       "correct": true,
-      "latency_seconds": 0.07,
+      "latency_seconds": 0.09,
       "answer": "I couldn't find enough information in my travel documents to answer that.",
       "error": ""
     },
@@ -678,7 +678,7 @@
       "top_score": 0.7632002234458923,
       "cited_sources": [],
       "correct": true,
-      "latency_seconds": 0.07,
+      "latency_seconds": 0.1,
       "answer": "I couldn't find enough information in my travel documents to answer that.",
       "error": ""
     },
@@ -693,7 +693,7 @@
       "top_score": 0.7964608073234558,
       "cited_sources": [],
       "correct": true,
-      "latency_seconds": 7.09,
+      "latency_seconds": 1.27,
       "answer": "I couldn't find enough information in my travel documents to answer that.",
       "error": ""
     }
