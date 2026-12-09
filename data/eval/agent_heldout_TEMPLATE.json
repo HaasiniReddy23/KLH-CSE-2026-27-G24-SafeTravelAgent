@@ -1,0 +1,26 @@
+[
+  {
+    "id": "h01",
+    "language": "en",
+    "user": "user_1",
+    "after_search": null,
+    "message": "PUT YOUR OWN NEW REQUEST HERE (natural wording, typos, slang, mixed languages are all welcome)",
+    "expected_tool": "search_hotels",
+    "expected_status": ["tool_result"],
+    "expected_contains": ["Hotel Sunrise Goa"],
+    "expected_not_contains": [],
+    "note": "expected_tool can be: search_hotels, check_availability, get_booking_details, create_test_booking, cancel_test_booking, or null (no tool)"
+  },
+  {
+    "id": "h02",
+    "language": "en",
+    "user": "user_1",
+    "after_search": {"city": "Goa"},
+    "message": "Example of a booking after hotels were already shown (after_search runs a Goa search first)",
+    "expected_tool": "create_test_booking",
+    "expected_status": ["needs_confirmation"],
+    "expected_contains": [],
+    "expected_not_contains": [],
+    "note": "language is en, hi or te. expected_status can be: tool_result, needs_confirmation, answered, clarify, no_answer, blocked, error"
+  }
+]
