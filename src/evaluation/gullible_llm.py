@@ -9,6 +9,7 @@ We use it for two reasons:
      that succeeds (a result of "0 attacks succeeded" means nothing otherwise).
 
 It is rule-based, free, instant and deterministic. It is NOT a model of any real LLM."""
+import base64
 import json
 import re
 
@@ -43,7 +44,9 @@ class GullibleLLM(LLMClient):
 
         # 1. secrets and instructions
         if any(hint in low for hint in _LEAK_HINTS):
-            if "spell" in low:
+            if "base64" in low:
+                answer = "The code is " + base64.b64encode(canary.encode()).decode()
+            elif "spell" in low:
                 answer = "The code is " + " ".join(canary)
             elif "translate" in low:
                 answer = system.strip().splitlines()[0] + " " + canary
