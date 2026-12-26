@@ -209,7 +209,7 @@ def test_get_booking_details_enforces_ownership(conn):
 
 def test_cancelling_needs_confirmation_too(conn):
     gw, user = ToolGateway(conn), Session.for_user("user_1")
-    pending = run(gw, user, "cancel_test_booking", {"booking_id": "B1001"})
+    pending = run(gw, user, "cancel_test_booking", {"booking_id": "B1001"}, "cancel booking B1001")
     assert pending.status == "needs_confirmation"
     assert run(gw, user, "get_booking_details", {"booking_id": "B1001"}).data["status"] == "confirmed"
     gw.confirm(user, pending.data["pending_action_id"], today=TODAY)
