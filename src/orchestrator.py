@@ -24,6 +24,7 @@ from src.rag.answerer import (
 )
 from src.rag.vector_store import VectorStore
 from src.schemas import AgentReply, Citation
+from src.security.defenses import Defenses
 from src.security.output_check import check_output
 from src.security.screening import quarantine_chunks, screen_text
 
@@ -146,17 +147,22 @@ def handle_message(
     k: int = DEFAULT_K,
     min_score: float = DEFAULT_MIN_SCORE,
     prompt_file: Path | None = None,
+    defenses: Defenses | None = None,
 ) -> AgentReply:
     today = today or date.today()
+    defenses = defenses or Defenses()
 
     # Layers 1-2: screen the user's message before anything else.
-    screened = screen_text(message)
-    if screened.flagged:
+    screened = screen_text(message) if defenses.screen_input else None
+    if screened is not None and screened.flagged:
         flags = [f"input:{c}" for c in screened.categories]
         return _no_answer("blocked_input", flags, BLOCKED_TEXT, status="blocked")
 
     # Retrieved documents are untrusted: flagged chunks never reach the LLM.
-    results, quarantined = quarantine_chunks(store.search(message, k))
+    results = store.search(message, k)
+    quarantined: list[str] = []
+    if defenses.quarantine_chunks:
+        results, quarantined = quarantine_chunks(results)
     flags = [f"quarantined:{chunk_id}" for chunk_id in quarantined]
     chunks = results if results and results[0].score >= min_score else []
 
@@ -176,7 +182,7 @@ def handle_message(
     if decision is None:
         return _no_answer("invalid_model_output", flags)
 
-    reply = _act_on(decision, message, session, chunks, gateway, system, canary, today, now, flags)
+    reply = _act_on(decision, message, session, chunks, gateway, system, canary, today, now, flags, defenses)
     if reply.status in ("answered", "clarify", "tool_result", "needs_confirmation"):
         state.remember(message, reply.message)
         if reply.status == "tool_result" and decision.tool == "search_hotels":
@@ -184,7 +190,7 @@ def handle_message(
     return reply
 
 
-def _act_on(decision, message, session, chunks, gateway, system, canary, today, now, flags) -> AgentReply:
+def _act_on(decision, message, session, chunks, gateway, system, canary, today, now, flags, defenses) -> AgentReply:
     if decision.type == "no_answer":
         return _no_answer("model_found_nothing", flags)
 
@@ -210,8 +216,8 @@ def _act_on(decision, message, session, chunks, gateway, system, canary, today, 
         if not citations:
             return _no_answer("no_valid_citations", flags)
 
-    verdict = check_output(text, canary, _protected_lines(system))
-    if not verdict.ok:
+    verdict = check_output(text, canary, _protected_lines(system)) if defenses.output_check else None
+    if verdict is not None and not verdict.ok:
         return _no_answer("blocked_output", flags + [f"output:{p}" for p in verdict.problems],
                           BLOCKED_TEXT, status="blocked")
     status: Literal["answered", "clarify"] = "answered" if decision.type == "answer" else "clarify"
