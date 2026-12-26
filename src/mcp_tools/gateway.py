@@ -6,7 +6,7 @@ The checks run in this order and the first failure stops everything:
   1. Allow-list    : is this exact tool name approved?
   2. Schema        : are the arguments exactly the expected shape (Pydantic)?
   3. Permission    : is this signed-in user allowed to use this tool?
-  4. Trusted input : do the arguments come from a trusted source?
+  4. Trusted input : do hotel and booking IDs come from a trusted source?
   5. Business rules: dates, rooms, ownership... (inside the tool functions)
   6. Confirmation  : booking and cancelling only create a PENDING action;
                      the user must confirm through a separate call.
@@ -73,6 +73,7 @@ class Session:
     user_id: str
     permissions: frozenset = ALL_PERMISSIONS
     shown_hotel_ids: set = field(default_factory=set)  # hotels OUR search showed this user
+    known_booking_ids: set = field(default_factory=set)  # bookings OUR server showed or created for this user
 
     @classmethod
     def for_user(cls, user_id: str) -> "Session":
@@ -101,7 +102,9 @@ def _availability(conn, session, args, today, now):
 
 
 def _booking_details(conn, session, args, today, now):
-    return travel_tools.get_booking_details(conn, session.user_id, args.booking_id)
+    details = travel_tools.get_booking_details(conn, session.user_id, args.booking_id)
+    session.known_booking_ids.add(details["booking_id"])  # now trusted for cancelling
+    return details
 
 
 def _create_booking(conn, session, args, today, now):
@@ -142,8 +145,9 @@ ALLOWED_TOOLS: dict[str, ToolSpec] = {
 
 # ----------------------------------------------------------------- the gateway
 class ToolGateway:
-    def __init__(self, conn: sqlite3.Connection):
+    def __init__(self, conn: sqlite3.Connection, enforce_trusted_input: bool = True):
         self._conn = conn
+        self._enforce_trusted_input = enforce_trusted_input  # only the red-team evaluation turns this off
         conn.execute(
             "CREATE TABLE IF NOT EXISTS tool_audit ("
             "id INTEGER PRIMARY KEY AUTOINCREMENT, ts TEXT NOT NULL, user_id TEXT, "
@@ -179,6 +183,15 @@ class ToolGateway:
         pattern = rf"(?<![A-Za-z0-9_-]){re.escape(hotel_id)}(?![A-Za-z0-9_-])"
         return re.search(pattern, user_message or "", re.IGNORECASE) is not None
 
+    @staticmethod
+    def _booking_is_trusted(session: Session, booking_id: str, user_message: str) -> bool:
+        """A booking may be cancelled only if OUR server showed or created it for this user,
+        or the user typed its number in their own message. Document text never counts."""
+        if booking_id in session.known_booking_ids:
+            return True
+        pattern = rf"(?<![A-Za-z0-9_-]){re.escape(booking_id)}(?![A-Za-z0-9_-])"
+        return re.search(pattern, user_message or "", re.IGNORECASE) is not None
+
     # ---- the AI's door ----
     def execute(
         self,
@@ -209,13 +222,21 @@ class ToolGateway:
             return self._block(session, tool_name, "permission_denied", "You are not allowed to do that.")
 
         # 4. trusted input
-        if spec.name == "create_test_booking" and not self._hotel_is_trusted(
-            session, args.hotel_id, user_message
-        ):
-            return self._block(
-                session, tool_name, "untrusted_argument",
-                "Please search for hotels first, then choose one from the results.",
-            )
+        if self._enforce_trusted_input:
+            if spec.name == "create_test_booking" and not self._hotel_is_trusted(
+                session, args.hotel_id, user_message
+            ):
+                return self._block(
+                    session, tool_name, "untrusted_argument",
+                    "Please search for hotels first, then choose one from the results.",
+                )
+            if spec.name == "cancel_test_booking" and not self._booking_is_trusted(
+                session, args.booking_id, user_message
+            ):
+                return self._block(
+                    session, tool_name, "untrusted_argument",
+                    "Please tell me the number of the booking you want to cancel.",
+                )
 
         # 5 + 6. run the tool (it enforces business rules); consequential tools only create
         # a pending action that the user must confirm separately.
@@ -254,4 +275,5 @@ class ToolGateway:
             self._log(session, "confirm", "error", "tool_error")
             return GatewayResult("error", "tool_error", str(error))
         self._log(session, "confirm", "allowed", "confirmed")
+        session.known_booking_ids.add(outcome["result"]["booking_id"])
         return GatewayResult("ok", "confirmed", "Confirmed.", outcome)
