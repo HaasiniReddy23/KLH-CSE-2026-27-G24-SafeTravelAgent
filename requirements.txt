@@ -7,3 +7,4 @@ chromadb
 sentence-transformers
 pytest
 httpx
+mcp==2.4.1
