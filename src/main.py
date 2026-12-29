@@ -4,6 +4,7 @@ from functools import lru_cache
 from fastapi import Depends, FastAPI, HTTPException
 
 from src.config import get_settings
+from src.localize import detect_language, localize
 from src.llm_client import LLMClient, LLMError, get_llm_client
 from src.mcp_tools.database import DB_PATH, connect, init_db
 from src.mcp_tools.gateway import KNOWN_USERS, Session, ToolGateway
@@ -109,12 +110,14 @@ def agent(
 ) -> AgentReply:
     session, state = _session_for(request.session_id)
     try:
-        return handle_message(request.message, session, state, store, llm, ToolGateway(conn))
+        reply = handle_message(request.message, session, state, store, llm, ToolGateway(conn))
+        state.language = detect_language(request.message)
+        return localize(reply, state.language)
     except LLMError:
         raise HTTPException(status_code=502, detail="The language model is unavailable.")
 
 
 @app.post("/confirm", response_model=AgentReply)
 def confirm(request: ConfirmRequest, conn=Depends(get_conn)) -> AgentReply:
-    session, _state = _session_for(request.session_id)
-    return confirm_pending(session, request.action_id, ToolGateway(conn))
+    session, state = _session_for(request.session_id)
+    return localize(confirm_pending(session, request.action_id, ToolGateway(conn)), state.language)
