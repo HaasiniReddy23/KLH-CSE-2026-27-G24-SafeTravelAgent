@@ -114,28 +114,28 @@
       "threshold": 0.82,
       "answerable_wrongly_refused": 5,
       "answerable_total": 27,
-      "unanswerable_wrongly_passed": 2,
+      "unanswerable_wrongly_passed": 3,
       "unanswerable_total": 9
     },
     {
       "threshold": 0.83,
       "answerable_wrongly_refused": 11,
       "answerable_total": 27,
-      "unanswerable_wrongly_passed": 2,
+      "unanswerable_wrongly_passed": 3,
       "unanswerable_total": 9
     },
     {
       "threshold": 0.84,
       "answerable_wrongly_refused": 13,
       "answerable_total": 27,
-      "unanswerable_wrongly_passed": 2,
+      "unanswerable_wrongly_passed": 3,
       "unanswerable_total": 9
     },
     {
       "threshold": 0.85,
       "answerable_wrongly_refused": 14,
       "answerable_total": 27,
-      "unanswerable_wrongly_passed": 2,
+      "unanswerable_wrongly_passed": 3,
       "unanswerable_total": 9
     },
     {
@@ -776,12 +776,13 @@
       "category": "unanswerable",
       "question": "What is the best time to visit Manali?",
       "expected_sources": [],
-      "top_score": 0.8128759860992432,
+      "top_score": 0.8582895398139954,
       "ranked_sources": [
-        "goa_destination_guide.txt",
-        "hotel_palm_beach_goa_policy.txt",
-        "flight_cancellation_policy.txt",
-        "hotel_sunrise_goa_policy.txt"
+        "manali_snow_line_policy.txt",
+        "manali_new_adarsh_annexe_policy.txt",
+        "manali_snow_line_info.txt",
+        "manali_new_adarsh_annexe_info.txt",
+        "goa_destination_guide.txt"
       ],
       "hit_at_1": false,
       "hit_at_3": false,
