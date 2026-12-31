@@ -49,6 +49,7 @@ class ConversationState:
 
     last_hotels: list = field(default_factory=list)  # hotels our own search showed
     turns: list = field(default_factory=list)  # (user text, assistant text) pairs
+    language: str = "en"  # script of the last message, used for our fixed replies
 
     def remember(self, user_text: str, reply_text: str) -> None:
         self.turns = (self.turns + [(user_text[:300], reply_text[:300])])[-MAX_TURNS:]
