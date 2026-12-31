@@ -4,8 +4,10 @@ from pathlib import Path
 
 from src.rag.chunker import Chunk
 from src.rag.embedder import Embedder
+from src.rag.hotel_router import HotelRouter
 
 COLLECTION_NAME = "travel_docs"
+_DATA = Path(__file__).resolve().parents[2] / "data"
 
 
 @dataclass(frozen=True)
@@ -26,6 +28,8 @@ class VectorStore:
         self._name = collection_name
         self._client = chromadb.PersistentClient(path=str(persist_dir))
         self._collection = self._open_collection()
+        # limits which files a question may search when the extra hotels are present
+        self.router = HotelRouter(_DATA / "hotel_docs", _DATA / "travel_docs")
 
     def _open_collection(self):
         return self._client.get_or_create_collection(
@@ -63,6 +67,7 @@ class VectorStore:
             query_embeddings=[self._embedder.embed_query(query)],
             n_results=k,
             include=["documents", "metadatas", "distances"],
+            where=self.router.where(query) if self.router else None,
         )
         results = []
         for chunk_id, text, meta, distance in zip(
