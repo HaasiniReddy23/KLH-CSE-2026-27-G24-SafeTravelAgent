@@ -5,6 +5,7 @@
   python -m src.rag.search_cli --rebuild  (re-index the documents first)
 """
 import argparse
+import os
 import sys
 from pathlib import Path
 
@@ -15,11 +16,20 @@ from src.rag.vector_store import SearchResult, VectorStore
 
 ROOT = Path(__file__).resolve().parents[2]
 DOCS_FOLDER = ROOT / "data" / "travel_docs"
+HOTEL_DOCS_FOLDER = ROOT / "data" / "hotel_docs"  # optional extra hotels
 INDEX_FOLDER = ROOT / "data" / "chroma_db"  # ignored by git
 
 
+def load_all_documents(docs_folder: Path = DOCS_FOLDER) -> list:
+    """Our documents plus the extra hotels (HOTEL_DOCS=off leaves them out)."""
+    documents = load_documents(docs_folder)
+    if docs_folder == DOCS_FOLDER and os.getenv("HOTEL_DOCS", "on").lower() != "off":
+        documents += load_documents(HOTEL_DOCS_FOLDER)
+    return documents
+
+
 def build_index(store: VectorStore, docs_folder: Path = DOCS_FOLDER) -> int:
-    chunks = chunk_documents(load_documents(docs_folder))
+    chunks = chunk_documents(load_all_documents(docs_folder))
     store.rebuild(chunks)
     return len(chunks)
 

@@ -18,8 +18,7 @@ from src.llm_client import LLMError, get_llm_client
 from src.rag.answerer import answer_question
 from src.rag.chunker import chunk_documents
 from src.rag.embedder import E5Embedder
-from src.rag.loader import load_documents
-from src.rag.search_cli import DOCS_FOLDER, INDEX_FOLDER, build_index
+from src.rag.search_cli import INDEX_FOLDER, build_index, load_all_documents
 from src.rag.vector_store import VectorStore
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -54,7 +53,7 @@ def main() -> None:
     llm = get_llm_client(settings.llm_provider, settings.gemini_api_key, settings.gemini_model)
     store = VectorStore(E5Embedder(), INDEX_FOLDER)
     build_index(store)
-    texts = {c.chunk_id: c.text for c in chunk_documents(load_documents(DOCS_FOLDER))}
+    texts = {c.chunk_id: c.text for c in chunk_documents(load_all_documents())}
 
     rows = json.loads(SCORES.read_text(encoding="utf-8")) if SCORES.exists() else []
     done = {row["id"] for row in rows}
